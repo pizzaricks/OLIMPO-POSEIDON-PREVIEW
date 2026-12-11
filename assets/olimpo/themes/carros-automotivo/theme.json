@@ -1,0 +1,77 @@
+{
+  "contractVersion": 1,
+  "id": "carros-automotivo",
+  "name": "Carros — Automotivo",
+  "version": "0.1.0",
+  "status": "awaiting-assets",
+  "compatibility": {
+    "modules": [
+      "*"
+    ],
+    "surfaces": [
+      "dashboard",
+      "cards",
+      "navigation"
+    ],
+    "visualOnly": true
+  },
+  "backgrounds": {
+    "desktop": {
+      "src": null,
+      "target": "3840x2160",
+      "format": [
+        "webp",
+        "avif"
+      ],
+      "role": "paired-background-desktop"
+    },
+    "mobile": {
+      "src": null,
+      "target": "2160x3840",
+      "format": [
+        "webp",
+        "avif"
+      ],
+      "role": "paired-background-mobile"
+    },
+    "pairId": "carros-automotivo-main",
+    "selectionMode": "single-theme-selection"
+  },
+  "cards": {
+    "stylePack": "cards/"
+  },
+  "icons": {
+    "stylePack": "icons/",
+    "targetMaster": "2048x2048-png-rgba"
+  },
+  "textures": {
+    "path": "textures/"
+  },
+  "ornaments": {
+    "path": "ornaments/"
+  },
+  "previews": {
+    "path": "previews/"
+  },
+  "tokens": {
+    "colors": {
+      "text": "#F4F1EA",
+      "muted": "#B7B1A5",
+      "surface": "#171A1D",
+      "accent": "#D59A4A"
+    },
+    "cards": {
+      "background": "rgba(19,22,25,0.82)",
+      "border": "rgba(213,154,74,0.28)",
+      "radius": "16px",
+      "shadow": "0 12px 36px rgba(0,0,0,0.32)"
+    },
+    "effects": {
+      "overlay": "rgba(8,10,12,0.32)"
+    }
+  },
+  "invariants": [
+    "Tema demonstrativo: não altera dados, fórmulas, cálculos ou regras de negócio.",
+    "Desktop e mobile pertencem ao mesmo conjunto de fundo e são selecionados automaticamente pelo dispositivo."
+  ]
+}
