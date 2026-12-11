@@ -12,5 +12,38 @@
     "status-indicator"
   ],
   "rule": "Cada slot fornece somente tokens/skins visuais. O componente funcional e seu conteúdo permanecem os originais.",
-  "skins": {}
+  "skins": {
+    "metric-card": {
+      "className": "ol-card",
+      "css": "cards/poseidon-cards.css",
+      "radius": "18px",
+      "surface": "deep-ocean-glass"
+    },
+    "chart-panel": {
+      "className": "ol-panel",
+      "css": "cards/poseidon-cards.css",
+      "surface": "deep-ocean-glass"
+    },
+    "shortcut-card": {
+      "className": "ol-card",
+      "css": "cards/poseidon-cards.css",
+      "accent": "#20DDF2"
+    },
+    "summary-panel": {
+      "className": "ol-panel",
+      "css": "cards/poseidon-cards.css"
+    },
+    "table-panel": {
+      "className": "ol-panel",
+      "css": "cards/poseidon-cards.css"
+    },
+    "navigation-item": {
+      "css": "cards/poseidon-cards.css",
+      "accent": "#20DDF2"
+    },
+    "status-indicator": {
+      "accent": "#20DDF2",
+      "muted": "#9ABBC8"
+    }
+  }
 }
