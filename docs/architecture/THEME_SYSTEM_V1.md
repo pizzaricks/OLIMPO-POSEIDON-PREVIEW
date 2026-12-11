@@ -109,6 +109,31 @@ Cada tema deve declarar, no mínimo:
 
 Os componentes devem consumir tokens sem codificar cores específicas do módulo diretamente em cada componente. Contraste e estados de foco/hover precisam ser testados em cada tema.
 
+
+## 6A. Sistema de transparência, opacidade e legibilidade
+
+Esta deliberação faz parte obrigatória do Theme System e deve ser implementada no preview antes de considerar qualquer tema concluído.
+
+### Controles e granularidade
+- Oferecer escala contínua de 0% a 100% para transparência/opacidade, com indicação clara do comportamento do controle.
+- Permitir ajustes independentes para: camada/overlay do background, cards, painéis, gráficos, menus e barras laterais, bordas, blur/efeito de vidro, contraste e textos.
+- Permitir uma configuração-base por módulo e ajustes específicos por componente, sem obrigar todos os componentes a compartilhar o mesmo valor.
+- Cada módulo mantém seus próprios valores e cores: Poseidon, Hércules, Zeus, ATLAS e CRONOS não devem herdar valores cromáticos ou de transparência fixos de outro módulo.
+- Separar configurações de desktop e mobile quando o enquadramento, a densidade ou a legibilidade exigirem valores diferentes.
+- Disponibilizar restauração dos valores originais/padrão do tema.
+
+### Regras visuais
+- O background deve admitir ajuste de escurecimento/overlay para manter a leitura de cards, gráficos e textos.
+- Cards devem poder variar continuamente de transparentes a totalmente fechados/opacos.
+- Painéis, gráficos, menus e barras laterais devem ter controles próprios de superfície e transparência.
+- Blur, bordas e contraste são controles complementares; não devem ser usados para mascarar uma combinação de fundo/superfície mal calibrada.
+- A validação deve cobrir legibilidade real dos dados, hierarquia, estados ativos e acessibilidade em desktop e mobile.
+
+### Valores e status
+- A escala contínua de 0–100% e a independência por módulo/componente são requisitos aprovados.
+- Percentuais pontuais anteriormente usados em exemplos (como overlay de fundo ou transparência de card) são apenas referências ilustrativas, não presets finais aprovados. Os valores iniciais de cada módulo devem ser calibrados visualmente e testados no preview.
+- Nenhum ajuste de transparência pode alterar as dimensões, proporções, nomes/caminhos ou composição dos backgrounds aprovados. A troca de arte deve preservar o contrato desktop/mobile e ser testada antes da atualização oficial.
+
 ## 7. Manifesto de tema — formato inicial
 
 ```json
