@@ -1,24 +1,41 @@
-/* Poseidon Oceano — visual skins only. No layout, data or interaction rules. */
+/* Poseidon Oceano — visual skins only. Opt-in selectors; no layout or behavior rules. */
 [data-ol-skin="poseidon-oceano"] {
-  --po-card-bg: linear-gradient(145deg, rgba(9,59,90,.82), rgba(6,27,48,.88));
+  --po-card-bg: linear-gradient(145deg, rgba(9,59,90,.84), rgba(4,24,42,.92));
   --po-card-border: rgba(32,221,242,.34);
-  --po-card-glow: 0 12px 32px rgba(0,12,24,.28), inset 0 1px 0 rgba(160,247,255,.12);
   --po-card-radius: 18px;
-  --po-card-texture: radial-gradient(ellipse at 12% 0%, rgba(32,221,242,.13), transparent 58%);
+  --po-card-shadow: 0 16px 38px rgba(0,8,20,.34), inset 0 1px 0 rgba(210,250,255,.13);
   --po-card-title: #EAFBFF;
   --po-card-muted: #9ABBC8;
   --po-card-accent: #20DDF2;
+  --po-card-gold: #D5B978;
 }
 [data-ol-skin="poseidon-oceano"] .ol-card,
 [data-ol-skin="poseidon-oceano"] .ol-panel {
-  background: var(--po-card-texture), var(--po-card-bg);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--po-card-title);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(32,221,242,.16), transparent 54%),
+    linear-gradient(145deg, rgba(9,59,90,.84), rgba(4,24,42,.92));
   border: 1px solid var(--po-card-border);
   border-radius: var(--po-card-radius);
-  box-shadow: var(--po-card-glow);
-  color: var(--po-card-title);
-  backdrop-filter: blur(14px);
+  box-shadow: var(--po-card-shadow);
+  backdrop-filter: blur(16px);
+}
+[data-ol-skin="poseidon-oceano"] .ol-card::before,
+[data-ol-skin="poseidon-oceano"] .ol-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 0 42%, rgba(160,247,255,.055) 50%, transparent 58%);
+  opacity: .8;
+  z-index: -1;
 }
 [data-ol-skin="poseidon-oceano"] .ol-card__title { color: var(--po-card-title); }
 [data-ol-skin="poseidon-oceano"] .ol-card__muted { color: var(--po-card-muted); }
 [data-ol-skin="poseidon-oceano"] .ol-card__accent { color: var(--po-card-accent); }
-/* Intentionally no selectors for values, charts, handlers, IDs or component geometry. */
+[data-ol-skin="poseidon-oceano"] .ol-card__ornament { color: var(--po-card-gold); }
+/* Intentionally no selectors for values, chart geometry, handlers, IDs or component structure. */
