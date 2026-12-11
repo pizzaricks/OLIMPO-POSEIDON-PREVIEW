@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>OLIMPO NEXUS · Laboratório Poseidon Oceano</title>
+<link rel="stylesheet" href="../../assets/olimpo/themes/poseidon-oceano/cards/poseidon-cards.css">
+<link rel="stylesheet" href="../../assets/olimpo/themes/poseidon-oceano/textures/ocean-textures.css">
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eafbff;background:#061b30}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#0b5270 0,transparent 38%),linear-gradient(145deg,#061b30,#041321 75%);color:#eafbff}
+header{padding:28px clamp(18px,4vw,56px) 22px;border-bottom:1px solid #20ddf233;background:rgba(3,18,32,.55)}
+.kicker{color:#20ddf2;letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(25px,4vw,42px);margin:8px 0 4px;letter-spacing:.04em}
+.subtitle{color:#9abbc8;margin:0;max-width:780px;line-height:1.6}
+main{max-width:1440px;margin:auto;padding:28px clamp(16px,3vw,42px) 60px}
+.section{margin:0 0 34px}
+.section h2{font-size:15px;text-transform:uppercase;letter-spacing:.13em;color:#a0f7ff;margin:0 0 14px}
+.section-note{color:#9abbc8;font-size:12px;margin:-7px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ol-card,.ol-panel{padding:18px;min-width:0}
+.metric-label{font-size:12px;color:#9abbc8}
+.metric-value{font-size:clamp(20px,2vw,28px);font-weight:750;margin:9px 0;color:#eafbff}
+.metric-change{font-size:12px;color:#20ddf2}
+.panel{padding:18px}
+.panel-title{font-weight:700;margin-bottom:14px}
+.icon-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.icon-tile{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #20ddf226;border-radius:12px;background:#08253b}
+.icon-tile img{width:42px;height:42px;flex:none}
+.icon-tile span{font-size:12px;color:#c9e8ef;overflow-wrap:anywhere}
+.texture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.texture{height:105px;border:1px solid #20ddf255;border-radius:14px;background-color:#08253b}
+.texture-label{font-size:12px;color:#9abbc8;margin-top:7px}
+.controls{display:flex;flex-wrap:wrap;gap:10px}
+.sample-button{border:1px solid #20ddf277;border-radius:999px;padding:10px 17px;color:#eafbff;background:linear-gradient(135deg,#08749b,#093b5a);font-weight:650}
+.sample-button.gold{border-color:#c9a65c;color:#f5d895;background:linear-gradient(135deg,#70501b,#302713)}
+.divider-sample{width:100%;max-height:90px;object-fit:contain}
+.notice{border:1px solid #20ddf244;background:#06263c;padding:14px 16px;border-radius:12px;color:#b9dbe4;font-size:13px;line-height:1.6}
+footer{padding:18px clamp(18px,4vw,56px);border-top:1px solid #20ddf222;color:#799eac;font-size:11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.icon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.texture-grid{grid-template-columns:repeat(2,1fr)}.icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.icon-tile{padding:9px}.icon-tile img{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">OLIMPO NEXUS · GODS EDITION</div>
+<h1>Laboratório Poseidon Oceano</h1>
+<p class="subtitle">Ambiente visual independente para avaliar skins, ícones, texturas e ornamentos. Esta página não carrega o dashboard, os fundos antigos, scripts do protótipo ou bibliotecas externas.</p>
+</header>
+<main data-ol-skin="poseidon-oceano">
+<section class="section">
+<h2>01 · Cards e painéis</h2>
+<p class="section-note">Amostras visuais demonstrativas; os valores abaixo são fictícios e não representam dados do sistema.</p>
+<div class="grid">
+<article class="ol-card"><div class="metric-label">Faturamento total · exemplo</div><div class="metric-value">R$ 248.750</div><div class="metric-change">↑ 12,5% · amostra visual</div></article>
+<article class="ol-card"><div class="metric-label">Clientes ativos · exemplo</div><div class="metric-value">12.480</div><div class="metric-change">↑ 8,2% · amostra visual</div></article>
+<article class="ol-card"><div class="metric-label">Desempenho · exemplo</div><div class="metric-value">92%</div><div class="metric-change">Meta ilustrativa</div></article>
+<article class="ol-panel"><div class="panel-title">Painel de resumo</div><div class="metric-label">Superfície oceânica com transparência e contorno ciano.</div></article>
+</div>
+</section>
+<section class="section">
+<h2>02 · Biblioteca de ícones</h2>
+<p class="section-note">Fontes vetoriais SVG individuais. A exportação PNG mestre 2048×2048 ainda será preparada.</p>
+<div class="icon-grid">
+<div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/trident.svg" alt=""><span>trident</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/wave.svg" alt=""><span>wave</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/anchor.svg" alt=""><span>anchor</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/compass.svg" alt=""><span>compass</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/temple.svg" alt=""><span>temple</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/shell.svg" alt=""><span>shell</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/dolphin.svg" alt=""><span>dolphin</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/turtle.svg" alt=""><span>turtle</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/fish.svg" alt=""><span>fish</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/pearl.svg" alt=""><span>pearl</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/current.svg" alt=""><span>current</span></div><div class="icon-tile"><img src="../../assets/olimpo/themes/poseidon-oceano/icons/ship.svg" alt=""><span>ship</span></div>
+</div>
+</section>
+<section class="section">
+<h2>03 · Texturas oceânicas</h2>
+<div class="texture-grid">
+<div><div class="texture po-texture-water"></div><div class="texture-label">Água / correntes</div></div>
+<div><div class="texture po-texture-abyss"></div><div class="texture-label">Abismo</div></div>
+<div><div class="texture po-texture-scale"></div><div class="texture-label">Escamas</div></div>
+<div><div class="texture po-texture-caustics"></div><div class="texture-label">Refração de luz</div></div>
+</div>
+</section>
+<section class="section">
+<h2>04 · Controles e ornamentos</h2>
+<div class="controls"><button class="sample-button" type="button">Ação primária</button><button class="sample-button" type="button">Ação secundária</button><button class="sample-button gold" type="button">Ação de destaque</button></div>
+<div style="margin-top:18px;padding:14px 0"><img class="divider-sample" src="../../assets/olimpo/themes/poseidon-oceano/ornaments/divider-trident.svg" alt="Divisor ornamental Poseidon"></div>
+</section>
+<section class="section">
+<h2>05 · Isolamento do laboratório</h2>
+<div class="notice">Esta página importa apenas os arquivos visuais declarados no pacote Poseidon Oceano. Não possui referência ao dashboard anterior, às imagens de fundo antigas, a folhas de estilo globais do protótipo, nem a mecanismos de fallback. Recursos ausentes devem permanecer ausentes e ser corrigidos explicitamente.</div>
+</section>
+</main>
+<footer>OLIMPO NEXUS · Laboratório visual isolado · Branch theme-system-foundation · Não integrado ao dashboard</footer>
+</body>
+</html>
