@@ -1,0 +1,34 @@
+/* OLIMPO NEXUS — visual-only theme layer */
+:root {
+  --ol-theme-text: inherit;
+  --ol-theme-muted: inherit;
+  --ol-theme-surface: transparent;
+  --ol-theme-accent: currentColor;
+  --ol-theme-card-bg: transparent;
+  --ol-theme-card-border: transparent;
+  --ol-theme-card-radius: 16px;
+  --ol-theme-card-shadow: none;
+  --ol-theme-overlay: transparent;
+}
+
+.ol-theme-background {
+  background-image: var(--ol-theme-bg-desktop, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ol-theme-card-skin {
+  color: var(--ol-theme-text);
+  background: var(--ol-theme-card-bg);
+  border: 1px solid var(--ol-theme-card-border);
+  border-radius: var(--ol-theme-card-radius);
+  box-shadow: var(--ol-theme-card-shadow);
+}
+
+/* Both assets belong to one theme pair. No separate device selection UI. */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .ol-theme-background {
+    background-image: var(--ol-theme-bg-mobile, var(--ol-theme-bg-desktop, none));
+  }
+}
