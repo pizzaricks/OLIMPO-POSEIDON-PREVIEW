@@ -213,6 +213,17 @@ body{color:var(--theme-text)}
 .module-heading h1,.hero h2,.panel h3,.metric strong,.shortcut strong{color:var(--theme-text)}
 .section-label,.panel .sub,.metric-head,.panel-body span{filter:contrast(calc(.7 + var(--theme-text-contrast)*.006))}
 .tools-eyebrow,.metric .symbol,.shortcut .ico,.trident{color:var(--theme-highlight)!important;text-shadow:0 0 16px color-mix(in srgb,var(--theme-highlight) calc(var(--theme-highlight-glow)*100%),transparent)}
+.panel,.settings-group{background:linear-gradient(145deg,color-mix(in srgb,var(--theme-panel-color) calc(var(--theme-panel-alpha)*100%),transparent),rgba(2,15,28,var(--theme-panel-alpha)))!important}
+.panel-body{background:color-mix(in srgb,var(--theme-chart-color) calc(var(--theme-chart-alpha)*100%),transparent)!important}
+.metric,.shortcut,.module-tools-card{border-color:color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)!important}
+.panel,.metric,.shortcut,.module-tools-card,.settings-group{border-width:var(--theme-border-width)!important}
+.hero:before{opacity:var(--theme-bg-overlay)}
+.theme-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border:1px solid rgba(80,190,220,.25);border-radius:12px;background:rgba(2,14,25,.45)}
+.theme-preview-card,.theme-preview-panel,.theme-preview-menu{min-height:74px;border-radius:9px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:var(--theme-text);backdrop-filter:blur(var(--theme-blur))}
+.theme-preview-card{background:color-mix(in srgb,var(--theme-card-color) calc(var(--theme-card-alpha)*100%),transparent);border:var(--theme-border-width) solid color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)}
+.theme-preview-panel{background:color-mix(in srgb,var(--theme-panel-color) calc(var(--theme-panel-alpha)*100%),transparent);border:var(--theme-border-width) solid color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)}
+.theme-preview-menu{background:color-mix(in srgb,var(--theme-menu-color) calc(var(--theme-menu-alpha)*100%),transparent);border:var(--theme-border-width) solid color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)}
+@media(max-width:760px){.theme-preview{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -309,17 +320,17 @@ function renderSettings(){
  const p=document.querySelector('#page-area .panel-body');
  let s='<div class="settings-panel"><div class="settings-toolbar"><label for="settingsDevice">Perfil de visualização</label><select id="settingsDevice"><option value="desktop">Desktop / horizontal</option><option value="mobile">Mobile / vertical</option></select><span class="settings-note">As alterações abaixo atualizam a aparência imediatamente.</span></div>';
  groups.forEach((g,i)=>{s+='<section class="settings-group"><h4>'+g[0]+'</h4><p>'+g[1]+'</p><div class="settings-grid">';g[2].forEach((c,j)=>{let k=i+'-'+j;s+='<div class="setting-control"><label for="set-'+k+'"><span>'+c[0]+'</span><output id="out-'+k+'">'+c[2]+(c[1]==='range'?'%':'')+'</output></label><input id="set-'+k+'" data-key="'+k+'" type="'+c[1]+'" '+(c[1]==='range'?'min="0" max="100" step="1"':'')+' value="'+c[2]+'"></div>'});s+='</div></section>'});
- s+='<div class="settings-actions"><button id="saveSettings" type="button">Salvar preferências</button><button id="resetSettings" type="button">Restaurar padrões</button></div><p class="settings-note" id="settingsFeedback">Pré-visualização ativa no Dashboard Poseidon. Preferências salvas localmente neste navegador.</p></div>';p.innerHTML=s;
+ s+='<section class="settings-group"><h4>Pré-visualização ao vivo</h4><p>Observe as superfícies mudarem enquanto movimenta os controles.</p><div class="theme-preview"><div class="theme-preview-card">CARD · INDICADOR</div><div class="theme-preview-panel">PAINEL · GRÁFICO</div><div class="theme-preview-menu">MENU · NAVEGAÇÃO</div></div></section><div class="settings-actions"><button id="saveSettings" type="button">Salvar preferências</button><button id="resetSettings" type="button">Restaurar padrões</button></div><p class="settings-note" id="settingsFeedback">Pré-visualização ativa no Dashboard Poseidon. Preferências salvas localmente neste navegador.</p></div>';p.innerHTML=s;
  const sel=document.getElementById('settingsDevice'),key=(k)=>'olimpo-poseidon-'+sel.value+'-'+k;
  function apply(){
   const v={};p.querySelectorAll('[data-key]').forEach(el=>v[el.dataset.key]=el.value);
   const num=(k)=>Math.max(0,Math.min(100,Number(v[k]??0)))/100;
   const set=(name,val)=>document.documentElement.style.setProperty(name,val);
   set('--theme-bg-image',num('0-0'));set('--theme-bg-overlay',num('0-1'));set('--theme-ocean-overlay',num('0-2'));
-  set('--theme-card-alpha',num('1-1'));set('--theme-card-color',v['1-2']||'#093b5a');set('--theme-card-glow',num('1-3'));
-  set('--theme-panel-alpha',num('2-0'));set('--theme-panel-color',v['2-3']||'#20ddf2');set('--theme-chart-alpha',num('2-1'));set('--theme-text-contrast',v['2-2']||72);
+  set('--theme-card-alpha',num('1-1')*(1-num('1-0')));set('--theme-card-color',v['1-2']||'#093b5a');set('--theme-card-glow',num('1-3'));
+  set('--theme-panel-alpha',1-num('2-0'));set('--theme-panel-color',v['2-3']||'#071f32');set('--theme-chart-color',v['2-3']||'#20ddf2');set('--theme-chart-alpha',1-num('2-1'));set('--theme-text-contrast',v['2-2']||72);
   set('--theme-menu-alpha',num('3-0'));set('--theme-menu-color',v['3-2']||'#061b30');
-  set('--theme-border-alpha',num('4-0'));set('--theme-border-width',(0.5+num('4-1')*2.5).toFixed(2)+'px');set('--theme-border-color',v['4-2']||'#20c8f4');
+  set('--theme-border-alpha',num('4-0'));set('--theme-border-color',v['4-2']||'#20c8f4');set('--theme-border-width',(0.5+num('4-1')*2.5).toFixed(2)+'px');set('--theme-border-color',v['4-2']||'#20c8f4');
   set('--theme-blur',(num('5-0')*30).toFixed(1)+'px');set('--theme-effect-intensity',num('5-1'));
   set('--theme-text',v['6-2']||'#eef8ff');set('--theme-text-contrast',v['6-0']||82);set('--theme-muted-intensity',num('6-1'));
   set('--theme-highlight-glow',num('7-1'));set('--theme-highlight',v['7-2']||'#20ddf2');set('--theme-highlight-intensity',num('7-0'));
