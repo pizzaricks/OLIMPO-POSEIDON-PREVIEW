@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<title>OLIMPO NEXUS — Menu compartilhado (preview)</title>
+<style>
+:root{color-scheme:dark;--accent:#45b9e8;--accent-soft:rgba(69,185,232,.16);--bg:#061522;--panel:rgba(5,22,36,.82);--line:rgba(151,203,226,.2);--text:#eef8fc;--muted:#9db7c5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+body{min-height:100dvh;background:radial-gradient(ellipse at 78% 12%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 38%),linear-gradient(145deg,#061522,#0b2637 58%,#061522)}
+button{font:inherit;color:inherit}
+.topbar{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(3,14,24,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.menu-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);cursor:pointer}
+.menu-toggle:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hamb{width:19px;height:14px;display:flex;flex-direction:column;justify-content:space-between}
+.hamb i{height:2px;width:19px;background:currentColor;border-radius:3px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px}
+.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.08em;margin-top:3px}
+.top-spacer{flex:1}.module-pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
+.shell{min-height:calc(100dvh - 68px);display:flex}
+.sidebar{width:286px;flex:0 0 286px;padding:18px 14px;background:var(--panel);border-right:1px solid var(--line);backdrop-filter:blur(20px);transition:width .24s ease,flex-basis .24s ease,padding .24s ease;overflow:hidden}
+.sidebar.closed{width:0;flex-basis:0;padding-left:0;padding-right:0;border-right:0}
+.menu-heading{font-size:10px;letter-spacing:.18em;color:var(--muted);padding:8px 12px 12px}
+.nav-list{display:grid;gap:6px}
+.nav-item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#dcebf2;cursor:pointer;white-space:nowrap}
+.nav-item:hover,.nav-item.active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.nav-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.06);font-size:15px}
+.nav-divider{height:1px;background:var(--line);margin:14px 4px}
+.content{flex:1;min-width:0;padding:clamp(22px,4vw,52px)}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,4vw,44px);margin:12px 0 10px}
+.lead{max-width:660px;color:var(--muted);line-height:1.7}
+.demo-card{margin-top:30px;max-width:720px;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 18px 60px rgba(0,0,0,.18)}
+.demo-card strong{display:block;font-size:17px;margin-bottom:8px}.demo-card p{margin:0;color:var(--muted);line-height:1.65}
+.scrim{display:none}
+@media(max-width:760px){
+ .topbar{height:62px;padding:0 12px;gap:12px}.brand{font-size:12px}.module-pill{font-size:11px;padding:7px 9px}
+ .shell{min-height:calc(100dvh - 62px)}
+ .sidebar{position:fixed;z-index:30;top:62px;bottom:0;left:0;width:min(84vw,320px);padding:18px 14px;border-right:1px solid var(--line);box-shadow:18px 0 50px rgba(0,0,0,.3)}
+ .sidebar.closed{width:min(84vw,320px);transform:translateX(-105%);padding:18px 14px;border-right:1px solid var(--line)}
+ .scrim.show{display:block;position:fixed;z-index:25;inset:62px 0 0;background:rgba(0,0,0,.52);backdrop-filter:blur(2px)}
+ .content{padding:28px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainMenu">
+  <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>
+ </button>
+ <div class="brand">OLIMPO NEXUS<small>GODS EDITION · NAVEGAÇÃO GLOBAL</small></div>
+ <div class="top-spacer"></div><div class="module-pill">Módulo ativo: <b id="activeModule">POSEIDON</b></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+ <aside class="sidebar closed" id="mainMenu" aria-label="Menu principal">
+  <div class="menu-heading">SISTEMAS OLIMPO</div>
+  <nav class="nav-list">
+   <button class="nav-item active" data-label="POSEIDON"><span class="nav-icon">♆</span>Poseidon</button>
+   <button class="nav-item" data-label="HÉRCULES"><span class="nav-icon">⚒</span>Hércules</button>
+   <button class="nav-item" data-label="ZEUS"><span class="nav-icon">ϟ</span>Zeus</button>
+   <button class="nav-item" data-label="ATLAS"><span class="nav-icon">◈</span>ATLAS</button>
+   <button class="nav-item" data-label="CRONOS"><span class="nav-icon">◷</span>CRONOS</button>
+  </nav>
+  <div class="nav-divider"></div>
+  <div class="menu-heading">AMBIENTE GLOBAL</div>
+  <nav class="nav-list">
+   <button class="nav-item" data-label="CENTRAL DE DADOS"><span class="nav-icon">▦</span>Central de Dados</button>
+   <button class="nav-item" data-label="CONFIGURAÇÕES"><span class="nav-icon">⚙</span>Configurações</button>
+   <button class="nav-item" data-label="AJUDA"><span class="nav-icon">?</span>Ajuda</button>
+  </nav>
+ </aside>
+ <main class="content">
+  <div class="eyebrow">PROTÓTIPO INTERATIVO · COMPONENTE COMPARTILHADO</div>
+  <h1 id="pageTitle">Poseidon</h1>
+  <p class="lead">Este preview demonstra o comportamento comum do menu do OLIMPO NEXUS. Use o botão hambúrguer no topo para abrir a navegação. Ao selecionar qualquer opção, o menu recolhe automaticamente e o botão permanece acessível.</p>
+  <section class="demo-card"><strong id="selectionTitle">Menu recolhido</strong><p id="selectionText">Selecione uma opção no menu para testar a navegação. Este ambiente é demonstrativo: não altera dados nem acessa os sistemas oficiais.</p></section>
+ </main>
+</div>
+<script>
+const toggle=document.getElementById('menuToggle');
+const menu=document.getElementById('mainMenu');
+const scrim=document.getElementById('scrim');
+const isMobile=()=>window.matchMedia('(max-width:760px)').matches;
+function setMenu(open){
+ menu.classList.toggle('closed',!open);
+ scrim.classList.toggle('show',open&&isMobile());
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.setAttribute('aria-label',open?'Recolher menu':'Abrir menu');
+}
+toggle.addEventListener('click',()=>setMenu(menu.classList.contains('closed')));
+scrim.addEventListener('click',()=>setMenu(false));
+document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+ item.classList.add('active');
+ const label=item.dataset.label;
+ document.getElementById('activeModule').textContent=label;
+ document.getElementById('pageTitle').textContent=item.textContent.trim();
+ document.getElementById('selectionTitle').textContent='Opção selecionada: '+label;
+ document.getElementById('selectionText').textContent='O menu foi recolhido automaticamente após a seleção. O botão hambúrguer continua disponível no topo.';
+ setMenu(false);
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+window.addEventListener('resize',()=>{if(!isMobile())scrim.classList.remove('show');else if(!menu.classList.contains('closed'))scrim.classList.add('show')});
+</script>
+</body>
+</html>
