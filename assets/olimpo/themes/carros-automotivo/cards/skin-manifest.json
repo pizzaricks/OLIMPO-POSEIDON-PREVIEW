@@ -1,0 +1,16 @@
+{
+  "contractVersion": 1,
+  "themeId": "carros-automotivo",
+  "visualOnly": true,
+  "slots": [
+    "metric-card",
+    "chart-panel",
+    "shortcut-card",
+    "summary-panel",
+    "table-panel",
+    "navigation-item",
+    "status-indicator"
+  ],
+  "rule": "Cada slot fornece somente tokens/skins visuais. O componente funcional e seu conteúdo permanecem os originais.",
+  "skins": {}
+}
