@@ -1,0 +1,24 @@
+{
+  "catalogVersion": 1,
+  "description": "Catálogo de identidades visuais do OLIMPO NEXUS. Cada pacote altera somente a apresentação.",
+  "themes": [
+    {
+      "id": "poseidon-oceano",
+      "name": "Poseidon — Oceano",
+      "path": "poseidon-oceano/theme.json",
+      "status": "awaiting-assets",
+      "category": "mythology",
+      "defaultFor": [
+        "poseidon"
+      ]
+    },
+    {
+      "id": "carros-automotivo",
+      "name": "Carros — Automotivo",
+      "path": "carros-automotivo/theme.json",
+      "status": "awaiting-assets",
+      "category": "automotive",
+      "defaultFor": []
+    }
+  ]
+}
