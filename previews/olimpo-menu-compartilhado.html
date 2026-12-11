@@ -3,104 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071522">
-<title>OLIMPO NEXUS — Menu compartilhado (preview)</title>
+<meta name="theme-color" content="#111418">
+<title>OLIMPO NEXUS — Menu compartilhado · Dark Glass</title>
 <style>
-:root{color-scheme:dark;--accent:#45b9e8;--accent-soft:rgba(69,185,232,.16);--bg:#061522;--panel:rgba(5,22,36,.82);--line:rgba(151,203,226,.2);--text:#eef8fc;--muted:#9db7c5}
+:root{color-scheme:dark;--accent:#49bce9;--accent-rgb:73,188,233;--accent-soft:rgba(var(--accent-rgb),.13);--bg:#101317;--panel:rgba(19,23,28,.88);--line:rgba(205,214,220,.13);--text:#f1f3f4;--muted:#929da5;--glass-blur:24px}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
-body{min-height:100dvh;background:radial-gradient(ellipse at 78% 12%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 38%),linear-gradient(145deg,#061522,#0b2637 58%,#061522)}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+body{min-height:100dvh;background:radial-gradient(ellipse at 78% 8%,rgba(var(--accent-rgb),.14),transparent 36%),radial-gradient(ellipse at 8% 90%,rgba(178,151,111,.07),transparent 34%),linear-gradient(145deg,#101317,#191e23 58%,#111519);transition:background .3s ease}
 button{font:inherit;color:inherit}
-.topbar{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(3,14,24,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.menu-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);cursor:pointer}
-.menu-toggle:hover{background:var(--accent-soft);border-color:var(--accent)}
+.topbar{height:70px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:15px;padding:0 22px;background:rgba(13,16,20,.78);backdrop-filter:blur(var(--glass-blur)) saturate(135%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(135%);border-bottom:1px solid rgba(220,228,232,.12);box-shadow:0 8px 30px rgba(0,0,0,.13)}
+.menu-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(220,228,232,.17);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));cursor:pointer;transition:.2s ease;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--accent-soft);border-color:rgba(var(--accent-rgb),.65);outline:none;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.09)}
 .hamb{width:19px;height:14px;display:flex;flex-direction:column;justify-content:space-between}
-.hamb i{height:2px;width:19px;background:currentColor;border-radius:3px}
-.brand{font-weight:800;letter-spacing:.14em;font-size:13px}
-.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.08em;margin-top:3px}
-.top-spacer{flex:1}.module-pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
-.shell{min-height:calc(100dvh - 68px);display:flex}
-.sidebar{width:286px;flex:0 0 286px;padding:18px 14px;background:var(--panel);border-right:1px solid var(--line);backdrop-filter:blur(20px);transition:width .24s ease,flex-basis .24s ease,padding .24s ease;overflow:hidden}
+.hamb i{height:1.8px;width:19px;background:#e8edf0;border-radius:3px}
+.brand{font-weight:800;letter-spacing:.16em;font-size:13px}
+.brand small{display:block;color:#8e9aa2;font-weight:500;letter-spacing:.12em;margin-top:4px;font-size:9px}
+.top-spacer{flex:1}.module-pill{border:1px solid rgba(var(--accent-rgb),.28);border-radius:999px;padding:8px 13px;color:#aab5bb;background:rgba(255,255,255,.035);font-size:11px;letter-spacing:.04em}
+.module-pill b{color:var(--accent);font-weight:750;margin-left:4px}
+.shell{min-height:calc(100dvh - 70px);display:flex}
+.sidebar{width:292px;flex:0 0 292px;position:relative;padding:20px 15px;background:linear-gradient(165deg,rgba(35,40,46,.91),rgba(17,20,24,.94) 52%,rgba(24,27,31,.92));border-right:1px solid rgba(220,228,232,.14);backdrop-filter:blur(var(--glass-blur)) saturate(125%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(125%);box-shadow:14px 0 48px rgba(0,0,0,.18),inset -1px 0 rgba(255,255,255,.025);transition:width .26s ease,flex-basis .26s ease,padding .26s ease;overflow:hidden}
+.sidebar:before{content:"";position:absolute;top:0;right:0;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(var(--accent-rgb),.3) 24%,rgba(255,255,255,.06) 72%,transparent);pointer-events:none}
 .sidebar.closed{width:0;flex-basis:0;padding-left:0;padding-right:0;border-right:0}
-.menu-heading{font-size:10px;letter-spacing:.18em;color:var(--muted);padding:8px 12px 12px}
-.nav-list{display:grid;gap:6px}
-.nav-item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#dcebf2;cursor:pointer;white-space:nowrap}
-.nav-item:hover,.nav-item.active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-.nav-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.06);font-size:15px}
-.nav-divider{height:1px;background:var(--line);margin:14px 4px}
-.content{flex:1;min-width:0;padding:clamp(22px,4vw,52px)}
-.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
-h1{font-size:clamp(28px,4vw,44px);margin:12px 0 10px}
-.lead{max-width:660px;color:var(--muted);line-height:1.7}
-.demo-card{margin-top:30px;max-width:720px;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 18px 60px rgba(0,0,0,.18)}
-.demo-card strong{display:block;font-size:17px;margin-bottom:8px}.demo-card p{margin:0;color:var(--muted);line-height:1.65}
+.menu-heading{font-size:9px;letter-spacing:.2em;color:#849099;padding:10px 12px 13px;font-weight:750;white-space:nowrap}
+.nav-list{display:grid;gap:5px}
+.nav-item{position:relative;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#cbd2d6;cursor:pointer;white-space:nowrap;font-size:13px;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.nav-item:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.075);color:#fff;transform:translateX(2px)}
+.nav-item.active{background:linear-gradient(100deg,rgba(var(--accent-rgb),.17),rgba(var(--accent-rgb),.055) 72%,rgba(255,255,255,.018));border-color:rgba(var(--accent-rgb),.25);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.045),0 5px 18px rgba(0,0,0,.1)}
+.nav-item.active:before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:2px;border-radius:0 3px 3px 0;background:var(--accent);box-shadow:0 0 12px rgba(var(--accent-rgb),.65)}
+.nav-icon{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.055);color:#aeb9bf;font-size:15px}
+.nav-item.active .nav-icon{color:var(--accent);background:rgba(var(--accent-rgb),.11);border-color:rgba(var(--accent-rgb),.18)}
+.nav-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(220,228,232,.15),transparent);margin:17px 5px}
+.content{flex:1;min-width:0;padding:clamp(24px,4vw,54px);position:relative}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--accent);font-weight:750}
+h1{font-size:clamp(29px,4vw,45px);letter-spacing:-.035em;margin:13px 0 10px;font-weight:650}
+.lead{max-width:690px;color:#a5afb5;line-height:1.75;font-size:14px}
+.demo-card{margin-top:30px;max-width:720px;padding:23px 25px;border:1px solid rgba(220,228,232,.12);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.022));backdrop-filter:blur(18px);box-shadow:0 22px 65px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045)}
+.demo-card strong{display:block;font-size:15px;margin-bottom:8px}.demo-card p{margin:0;color:#9da8ae;line-height:1.65;font-size:13px}
 .scrim{display:none}
 @media(max-width:760px){
- .topbar{height:62px;padding:0 12px;gap:12px}.brand{font-size:12px}.module-pill{font-size:11px;padding:7px 9px}
+ .topbar{height:62px;padding:0 12px;gap:11px}.brand{font-size:11px;letter-spacing:.13em}.brand small{font-size:8px;letter-spacing:.08em}.module-pill{font-size:9px;padding:7px 9px}
  .shell{min-height:calc(100dvh - 62px)}
- .sidebar{position:fixed;z-index:30;top:62px;bottom:0;left:0;width:min(84vw,320px);padding:18px 14px;border-right:1px solid var(--line);box-shadow:18px 0 50px rgba(0,0,0,.3)}
- .sidebar.closed{width:min(84vw,320px);transform:translateX(-105%);padding:18px 14px;border-right:1px solid var(--line)}
- .scrim.show{display:block;position:fixed;z-index:25;inset:62px 0 0;background:rgba(0,0,0,.52);backdrop-filter:blur(2px)}
- .content{padding:28px 20px}
+ .sidebar{position:fixed;z-index:30;top:62px;bottom:0;left:0;width:min(85vw,326px);padding:19px 14px;border-right:1px solid rgba(220,228,232,.15);box-shadow:22px 0 65px rgba(0,0,0,.42)}
+ .sidebar.closed{width:min(85vw,326px);transform:translateX(-106%);padding:19px 14px;border-right:1px solid rgba(220,228,232,.15)}
+ .scrim.show{display:block;position:fixed;z-index:25;inset:62px 0 0;background:rgba(4,6,8,.62);backdrop-filter:blur(3px)}
+ .content{padding:30px 20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
- <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainMenu">
-  <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>
- </button>
+ <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainMenu"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span></button>
  <div class="brand">OLIMPO NEXUS<small>GODS EDITION · NAVEGAÇÃO GLOBAL</small></div>
- <div class="top-spacer"></div><div class="module-pill">Módulo ativo: <b id="activeModule">POSEIDON</b></div>
+ <div class="top-spacer"></div><div class="module-pill">MÓDULO ATIVO <b id="activeModule">POSEIDON</b></div>
 </header>
 <div class="scrim" id="scrim"></div>
 <div class="shell">
  <aside class="sidebar closed" id="mainMenu" aria-label="Menu principal">
   <div class="menu-heading">SISTEMAS OLIMPO</div>
-  <nav class="nav-list">
-   <button class="nav-item active" data-label="POSEIDON"><span class="nav-icon">♆</span>Poseidon</button>
-   <button class="nav-item" data-label="HÉRCULES"><span class="nav-icon">⚒</span>Hércules</button>
-   <button class="nav-item" data-label="ZEUS"><span class="nav-icon">ϟ</span>Zeus</button>
-   <button class="nav-item" data-label="ATLAS"><span class="nav-icon">◈</span>ATLAS</button>
-   <button class="nav-item" data-label="CRONOS"><span class="nav-icon">◷</span>CRONOS</button>
+  <nav class="nav-list" aria-label="Módulos">
+   <button class="nav-item active" data-label="POSEIDON" data-module="POSEIDON"><span class="nav-icon">♆</span>Poseidon</button>
+   <button class="nav-item" data-label="HÉRCULES" data-module="HÉRCULES"><span class="nav-icon">⚒</span>Hércules</button>
+   <button class="nav-item" data-label="ZEUS" data-module="ZEUS"><span class="nav-icon">ϟ</span>Zeus</button>
+   <button class="nav-item" data-label="ATLAS" data-module="ATLAS"><span class="nav-icon">◈</span>ATLAS</button>
+   <button class="nav-item" data-label="CRONOS" data-module="CRONOS"><span class="nav-icon">◷</span>Cronos</button>
   </nav>
   <div class="nav-divider"></div>
   <div class="menu-heading">AMBIENTE GLOBAL</div>
-  <nav class="nav-list">
+  <nav class="nav-list" aria-label="Serviços globais">
    <button class="nav-item" data-label="CENTRAL DE DADOS"><span class="nav-icon">▦</span>Central de Dados</button>
    <button class="nav-item" data-label="CONFIGURAÇÕES"><span class="nav-icon">⚙</span>Configurações</button>
    <button class="nav-item" data-label="AJUDA"><span class="nav-icon">?</span>Ajuda</button>
   </nav>
  </aside>
  <main class="content">
-  <div class="eyebrow">PROTÓTIPO INTERATIVO · COMPONENTE COMPARTILHADO</div>
+  <div class="eyebrow">PADRÃO VISUAL · DARK GLASS HÍBRIDO</div>
   <h1 id="pageTitle">Poseidon</h1>
-  <p class="lead">Este preview demonstra o comportamento comum do menu do OLIMPO NEXUS. Use o botão hambúrguer no topo para abrir a navegação. Ao selecionar qualquer opção, o menu recolhe automaticamente e o botão permanece acessível.</p>
-  <section class="demo-card"><strong id="selectionTitle">Menu recolhido</strong><p id="selectionText">Selecione uma opção no menu para testar a navegação. Este ambiente é demonstrativo: não altera dados nem acessa os sistemas oficiais.</p></section>
+  <p class="lead">Menu global com base grafite translúcida, acabamento em vidro escuro e destaque cromático adaptável ao módulo ativo. A estrutura, os ícones e o comportamento permanecem iguais em todo o OLIMPO NEXUS.</p>
+  <section class="demo-card"><strong id="selectionTitle">Componente compartilhado</strong><p id="selectionText">Abra o menu pelo botão no topo. Selecione um módulo para visualizar a mudança de cor de destaque. A seleção recolhe o menu automaticamente; no celular, toque fora para fechar.</p></section>
  </main>
 </div>
 <script>
-const toggle=document.getElementById('menuToggle');
-const menu=document.getElementById('mainMenu');
-const scrim=document.getElementById('scrim');
+const toggle=document.getElementById('menuToggle'),menu=document.getElementById('mainMenu'),scrim=document.getElementById('scrim');
 const isMobile=()=>window.matchMedia('(max-width:760px)').matches;
-function setMenu(open){
- menu.classList.toggle('closed',!open);
- scrim.classList.toggle('show',open&&isMobile());
- toggle.setAttribute('aria-expanded',String(open));
- toggle.setAttribute('aria-label',open?'Recolher menu':'Abrir menu');
-}
+const palettes={
+ 'POSEIDON':['#49bce9','73,188,233'],
+ 'HÉRCULES':['#d99a48','217,154,72'],
+ 'ZEUS':['#c6a65b','198,166,91'],
+ 'ATLAS':['#b58b62','181,139,98'],
+ 'CRONOS':['#9b9bb8','155,155,184']
+};
+function setMenu(open){menu.classList.toggle('closed',!open);scrim.classList.toggle('show',open&&isMobile());toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Recolher menu':'Abrir menu')}
 toggle.addEventListener('click',()=>setMenu(menu.classList.contains('closed')));
 scrim.addEventListener('click',()=>setMenu(false));
 document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
- document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
- item.classList.add('active');
- const label=item.dataset.label;
- document.getElementById('activeModule').textContent=label;
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));item.classList.add('active');
+ const label=item.dataset.label,moduleName=item.dataset.module;
+ if(moduleName){document.getElementById('activeModule').textContent=moduleName;const [hex,rgb]=palettes[moduleName];document.documentElement.style.setProperty('--accent',hex);document.documentElement.style.setProperty('--accent-rgb',rgb)}
  document.getElementById('pageTitle').textContent=item.textContent.trim();
- document.getElementById('selectionTitle').textContent='Opção selecionada: '+label;
- document.getElementById('selectionText').textContent='O menu foi recolhido automaticamente após a seleção. O botão hambúrguer continua disponível no topo.';
+ document.getElementById('selectionTitle').textContent=moduleName?'Módulo selecionado: '+label:'Área global selecionada: '+label;
+ document.getElementById('selectionText').textContent='O menu recolheu automaticamente. O botão hambúrguer permanece acessível no topo e a identidade estrutural do menu não muda.';
  setMenu(false);
 }));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
