@@ -1,0 +1,50 @@
+name: Publish Poseidon background preview
+
+on:
+  push:
+    branches:
+      - "main"
+    paths:
+      - "previews/poseidon-background-test.html"
+      - "assets/poseidon/background-desktop.webp.jpeg"
+      - "assets/poseidon/background-mobile.webp.jpeg"
+      - ".github/workflows/publish-poseidon-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: poseidon-preview-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare preview site
+        run: |
+          mkdir -p _site/previews _site/assets/poseidon
+          cp previews/poseidon-background-test.html _site/previews/
+          cp assets/poseidon/background-desktop.webp.jpeg _site/assets/poseidon/
+          cp assets/poseidon/background-mobile.webp.jpeg _site/assets/poseidon/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
