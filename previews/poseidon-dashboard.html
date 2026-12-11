@@ -224,6 +224,10 @@ body{color:var(--theme-text)}
 .theme-preview-panel{background:color-mix(in srgb,var(--theme-panel-color) calc(var(--theme-panel-alpha)*100%),transparent);border:var(--theme-border-width) solid color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)}
 .theme-preview-menu{background:color-mix(in srgb,var(--theme-menu-color) calc(var(--theme-menu-alpha)*100%),transparent);border:var(--theme-border-width) solid color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)}
 @media(max-width:760px){.theme-preview{grid-template-columns:1fr}}
+.hero{background-image:none!important;background-color:rgba(2,14,25,.72)!important;position:relative}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(2,12,22,var(--theme-bg-overlay)) 0%,rgba(3,20,34,calc(var(--theme-bg-overlay)*.8)) 42%,rgba(2,16,28,.10) 100%),linear-gradient(0deg,rgba(2,10,18,var(--theme-bg-overlay)),transparent 58%),url("../assets/poseidon/background-desktop.webp.jpeg");background-size:cover;background-position:center 42%;opacity:var(--theme-bg-image);mix-blend-mode:normal}
+.hero-copy{position:relative;z-index:1}
+@media(orientation:portrait){.hero:before{background-image:linear-gradient(90deg,rgba(2,12,22,var(--theme-bg-overlay)) 0%,rgba(3,20,34,calc(var(--theme-bg-overlay)*.8)) 42%,rgba(2,16,28,.10) 100%),linear-gradient(0deg,rgba(2,10,18,var(--theme-bg-overlay)),transparent 58%),url("../assets/poseidon/background-mobile.webp.jpeg")}}
 </style>
 </head>
 <body>
