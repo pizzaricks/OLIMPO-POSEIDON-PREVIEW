@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061b30">
+<title>OLIMPO NEXUS · Poseidon — Calibração de transparência</title>
+<style>
+:root{
+ color-scheme:dark;--ocean:#061b30;--cyan:#20ddf2;--cyan-rgb:32,221,242;
+ --bg-overlay:48%;--card-opacity:64%;--panel-opacity:82%;--chart-opacity:58%;
+ --sidebar-opacity:88%;--border-opacity:36%;--glass-blur:16px;
+ --text:#eefaff;--muted:#b6d0dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--ocean);color:var(--text)}
+body{min-height:100dvh;overflow-x:hidden}
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:#061b30}
+.backdrop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.backdrop .mobile{display:none}
+.backdrop:after{content:"";position:absolute;inset:0;background:rgba(2,16,31,calc(var(--bg-overlay)/100));pointer-events:none}
+@media(orientation:portrait){.backdrop .desktop{display:none}.backdrop .mobile{display:block}}
+.app{position:relative;z-index:1;min-height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{padding:22px 16px;background:rgba(4,28,47,var(--sidebar-opacity));backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-right:1px solid rgba(105,216,240,var(--border-opacity));box-shadow:12px 0 35px rgba(0,8,18,.22)}
+.brand{font:700 22px Georgia,serif;letter-spacing:.13em;color:#bcefff;padding:9px 8px 24px;border-bottom:1px solid rgba(105,216,240,.25)}
+.brand small{display:block;font:10px Inter,sans-serif;letter-spacing:.2em;color:#79cfe4;margin-top:6px}
+.nav{display:grid;gap:8px;margin-top:22px}
+.nav div{padding:12px 13px;border:1px solid transparent;border-radius:10px;color:#d6edf5;font-size:13px}
+.nav .active{background:rgba(32,221,242,.18);border-color:rgba(32,221,242,.55);box-shadow:0 0 18px rgba(32,221,242,.12);color:#fff}
+main{min-width:0;padding:26px clamp(16px,3vw,42px) 50px}
+.top{height:54px;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.hamb{width:42px;height:42px;border:1px solid rgba(125,220,239,.45);border-radius:11px;background:rgba(5,35,56,.72);color:#c7f7ff;font-size:22px}
+.crumb{font-size:11px;letter-spacing:.18em;color:#bcefff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
+.hero{min-height:260px;padding:28px;border:1px solid rgba(119,220,241,.28);border-radius:18px;background:rgba(3,30,51,var(--panel-opacity));backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 20px 60px rgba(0,8,18,.2),inset 0 1px rgba(255,255,255,.07)}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--cyan);font-weight:750}
+h1{font:clamp(30px,4vw,48px) Georgia,serif;margin:13px 0 10px;color:#f0fcff}
+.lead{max-width:700px;color:#d0e7ef;line-height:1.7;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{min-height:140px;padding:18px;border-radius:14px;border:1px solid rgba(110,222,244,var(--border-opacity));background:rgba(4,38,61,var(--card-opacity));backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 12px 32px rgba(0,8,18,.18),inset 0 1px rgba(255,255,255,.06)}
+.card strong{display:block;color:#baf6ff;margin-bottom:10px;font:17px Georgia,serif}.metric{font-size:27px;font-weight:700}.hint{font-size:11px;color:#b7d6e1;margin-top:5px}
+.chart{margin-top:14px;padding:18px;border-radius:14px;border:1px solid rgba(110,222,244,var(--border-opacity));background:rgba(3,31,51,var(--chart-opacity));backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+.bars{height:105px;display:flex;align-items:end;gap:12px;padding:10px 8px 0}.bars i{display:block;flex:1;border-radius:6px 6px 0 0;background:linear-gradient(0deg,#08749b,#20ddf2);box-shadow:0 0 14px rgba(32,221,242,.18)}
+.controls{padding:19px;border:1px solid rgba(125,220,239,.3);border-radius:16px;background:rgba(3,22,39,.91);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.controls h2{font:20px Georgia,serif;margin:0 0 5px}.controls>p{font-size:11px;color:#a9c9d6;line-height:1.5;margin:0 0 16px}
+.control{padding:11px 0;border-top:1px solid rgba(123,203,224,.13)}
+.control label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#e0f4fa;margin-bottom:8px}
+.control output{color:#73e9f7;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;accent-color:#20ddf2}
+.actions{display:flex;gap:8px;margin-top:15px}.actions button{flex:1;padding:10px;border-radius:9px;border:1px solid rgba(114,215,236,.35);background:rgba(32,221,242,.1);color:#e7fbff;font-size:11px}
+.note{font-size:10px;color:#8fb2c1;line-height:1.5;margin-top:13px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.controls{max-width:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.app{display:block}.sidebar{display:none}main{padding:12px 13px 30px}.top{height:46px;margin-bottom:13px}.layout{display:flex;flex-direction:column}.hero{padding:20px;min-height:0}.cards{grid-template-columns:1fr}.card{min-height:105px}.controls{width:100%}.backdrop img{object-position:center center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+ <img class="desktop" src="../assets/poseidon/background-desktop.webp.jpeg" alt="">
+ <img class="mobile" src="../assets/poseidon/background-mobile.webp.jpeg" alt="">
+</div>
+<div class="app">
+<aside class="sidebar"><div class="brand">OLIMPO<small>N E X U S · GODS EDITION</small></div><nav class="nav"><div class="active">◈　Dashboard Poseidon</div><div>▦　Central de Dados</div><div>⌁　Motor de Dados</div><div>◷　Calendário Central</div><div>♆　Domínio Oceânico</div><div>⚙　Configurações</div></nav></aside>
+<main>
+ <header class="top"><button class="hamb" aria-label="Menu">☰</button><div class="crumb">OLIMPO NEXUS　/　POSEIDON　/　CALIBRAÇÃO VISUAL</div></header>
+ <div class="layout">
+  <section>
+   <div class="hero"><div class="eyebrow">TEMA POSEIDON · PREVIEW DE SUPERFÍCIES</div><h1>Oceano e Domínio</h1><p class="lead">Esta tela demonstra como o background aprovado convive com superfícies de dashboard. Ajuste os controles ao lado para encontrar o equilíbrio entre atmosfera, profundidade, transparência e leitura dos dados.</p></div>
+   <div class="cards">
+    <article class="card"><strong>Indicador operacional</strong><div class="metric">98,4%</div><div class="hint">Exemplo de leitura em card</div></article>
+    <article class="card"><strong>Atividade oceânica</strong><div class="metric">1.284</div><div class="hint">Exemplo de métrica secundária</div></article>
+    <article class="card"><strong>Desempenho</strong><div class="metric">+12,8%</div><div class="hint">Exemplo de variação</div></article>
+   </div>
+   <div class="chart"><strong style="font:17px Georgia,serif;color:#baf6ff">Gráfico demonstrativo</strong><div class="bars"><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:68%"></i><i style="height:96%"></i><i style="height:74%"></i></div></div>
+  </section>
+  <aside class="controls">
+   <h2>Calibração de transparência</h2><p>Escala contínua de 0% a 100%. Os valores são experimentais nesta preview, não presets finais do tema.</p>
+   <div class="control"><label for="overlay">Overlay do background <output id="overlayVal">48%</output></label><input id="overlay" type="range" min="0" max="100" value="48"></div>
+   <div class="control"><label for="cards">Transparência dos cards <output id="cardsVal">64%</output></label><input id="cards" type="range" min="0" max="100" value="64"></div>
+   <div class="control"><label for="panels">Opacidade dos painéis <output id="panelsVal">82%</output></label><input id="panels" type="range" min="0" max="100" value="82"></div>
+   <div class="control"><label for="charts">Transparência dos gráficos <output id="chartsVal">58%</output></label><input id="charts" type="range" min="0" max="100" value="58"></div>
+   <div class="control"><label for="side">Opacidade da barra lateral <output id="sideVal">88%</output></label><input id="side" type="range" min="0" max="100" value="88"></div>
+   <div class="control"><label for="borders">Intensidade das bordas <output id="bordersVal">36%</output></label><input id="borders" type="range" min="0" max="100" value="36"></div>
+   <div class="control"><label for="blur">Desfoque de vidro <output id="blurVal">16px</output></label><input id="blur" type="range" min="0" max="30" value="16"></div>
+   <div class="actions"><button id="reset" type="button">Restaurar exemplo</button><button id="copy" type="button">Copiar valores</button></div>
+   <div class="note" id="feedback">Ajustes locais desta tela de preview. Não alteram o projeto principal nem salvam configurações.</div>
+  </aside>
+ </div>
+</main>
+</div>
+<script>
+const specs=[
+ ['overlay','--bg-overlay','%','Overlay do background',true],
+ ['cards','--card-opacity','%','Transparência dos cards',true],
+ ['panels','--panel-opacity','%','Opacidade dos painéis',false],
+ ['charts','--chart-opacity','%','Transparência dos gráficos',true],
+ ['side','--sidebar-opacity','%','Opacidade da barra lateral',false],
+ ['borders','--border-opacity','%','Intensidade das bordas',false],
+ ['blur','--glass-blur','px','Desfoque de vidro',false]
+];
+function apply(id,value){const s=specs.find(x=>x[0]===id);document.documentElement.style.setProperty(s[1],s[4]?((100-Number(value))/100):Number(value)/100);document.getElementById(id+'Val').textContent=value+s[2]}
+specs.forEach(s=>{const el=document.getElementById(s[0]);apply(s[0],el.value);el.addEventListener('input',()=>apply(s[0],el.value))});
+document.getElementById('reset').addEventListener('click',()=>{const vals={overlay:48,cards:64,panels:82,charts:58,side:88,borders:36,blur:16};Object.entries(vals).forEach(([id,v])=>{document.getElementById(id).value=v;apply(id,v)});document.getElementById('feedback').textContent='Exemplo restaurado. Valores continuam editáveis e não são presets aprovados.'});
+document.getElementById('copy').addEventListener('click',()=>{const out=specs.map(s=>s[3]+': '+document.getElementById(s[0]).value+s[2]).join('\n');const box=document.createElement('textarea');box.value=out;document.body.appendChild(box);box.select();try{document.execCommand('copy');document.getElementById('feedback').textContent='Valores copiados.'}catch(e){document.getElementById('feedback').textContent=out}box.remove()});
+</script>
+</body></html>
