@@ -109,7 +109,7 @@ const menu=document.getElementById('mainMenu');
 const toggle=document.getElementById('menuToggle');
 const scrim=document.getElementById('menuScrim');
 function setMenu(open){app.classList.toggle('menu-open',open);app.classList.toggle('menu-collapsed',!open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Recolher menu':'Abrir menu');scrim.setAttribute('aria-hidden',String(!open));}
-toggle.addEventListener('click',()=>setMenu(!app.classList.contains('menu-open')&&!app.classList.contains('menu-collapsed')));
+toggle.addEventListener('click',()=>setMenu(!app.classList.contains('menu-open')));
 scrim.addEventListener('click',()=>setMenu(false));
 menu.querySelectorAll('.nav div').forEach(item=>item.addEventListener('click',()=>{menu.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));item.classList.add('active');setMenu(false);}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
