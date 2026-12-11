@@ -1,0 +1,12 @@
+{
+  "contractVersion": 1,
+  "themeId": "poseidon-oceano",
+  "visualOnly": true,
+  "masterSpec": {
+    "format": "PNG",
+    "dimensions": "2048x2048",
+    "colorMode": "RGBA",
+    "alpha": "true transparency"
+  },
+  "icons": {}
+}
