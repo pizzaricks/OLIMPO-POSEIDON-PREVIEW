@@ -1,0 +1,84 @@
+{
+  "contractVersion": 1,
+  "id": "poseidon-oceano",
+  "name": "Poseidon — Oceano",
+  "version": "0.1.0",
+  "status": "awaiting-assets",
+  "compatibility": {
+    "modules": [
+      "poseidon"
+    ],
+    "surfaces": [
+      "dashboard",
+      "cards",
+      "navigation"
+    ],
+    "visualOnly": true
+  },
+  "backgrounds": {
+    "desktop": {
+      "src": null,
+      "target": "3840x2160",
+      "format": [
+        "webp",
+        "avif"
+      ],
+      "role": "paired-background-desktop"
+    },
+    "mobile": {
+      "src": null,
+      "target": "2160x3840",
+      "format": [
+        "webp",
+        "avif"
+      ],
+      "role": "paired-background-mobile"
+    },
+    "pairId": "poseidon-oceano-main",
+    "selectionMode": "single-theme-selection"
+  },
+  "cards": {
+    "stylePack": "cards/"
+  },
+  "icons": {
+    "stylePack": "icons/",
+    "targetMaster": "2048x2048-png-rgba"
+  },
+  "textures": {
+    "path": "textures/"
+  },
+  "ornaments": {
+    "path": "ornaments/"
+  },
+  "previews": {
+    "path": "previews/"
+  },
+  "tokens": {
+    "colors": {
+      "abyss": "#061B30",
+      "ocean": "#093B5A",
+      "poseidon": "#08749B",
+      "current": "#00AFCB",
+      "energy": "#20DDF2",
+      "light": "#A0F7FF",
+      "text": "#EAFBFF",
+      "muted": "#9ABBC8",
+      "surface": "#0A2940",
+      "accent": "#20DDF2"
+    },
+    "cards": {
+      "background": "rgba(6,27,48,0.76)",
+      "border": "rgba(32,221,242,0.24)",
+      "radius": "18px",
+      "shadow": "0 12px 36px rgba(0,12,24,0.28)"
+    },
+    "effects": {
+      "overlay": "rgba(3,18,32,0.28)"
+    }
+  },
+  "invariants": [
+    "Não altera dados, fórmulas, cálculos ou regras de negócio.",
+    "Não altera IDs, eventos, contratos ou comportamento dos componentes funcionais.",
+    "Desktop e mobile são duas versões do mesmo fundo lógico; a seleção é feita uma única vez."
+  ]
+}
