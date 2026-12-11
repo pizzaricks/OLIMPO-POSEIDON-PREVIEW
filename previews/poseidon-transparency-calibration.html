@@ -50,7 +50,7 @@ input[type=range]{width:100%;accent-color:#20ddf2}
 .actions{display:flex;gap:8px;margin-top:15px}.actions button{flex:1;padding:10px;border-radius:9px;border:1px solid rgba(114,215,236,.35);background:rgba(32,221,242,.1);color:#e7fbff;font-size:11px}
 .note{font-size:10px;color:#8fb2c1;line-height:1.5;margin-top:13px}
 @media(max-width:1050px){.layout{grid-template-columns:1fr}.controls{max-width:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.app{display:block}.app.menu-collapsed{display:block}.sidebar,.app.menu-collapsed .sidebar{display:block;position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(85vw,326px);padding:22px 16px;background:rgba(4,28,47,.97);border-right:1px solid rgba(105,216,240,.4);box-shadow:22px 0 55px rgba(0,8,18,.48);transform:translateX(-106%);transition:transform .25s ease}.app.menu-open .sidebar{transform:translateX(0)}.app.menu-open .scrim{display:block;position:fixed;z-index:25;inset:0;background:rgba(1,10,20,.62);backdrop-filter:blur(3px)}main{padding:12px 13px 30px}.top{height:46px;margin-bottom:13px}.layout{display:flex;flex-direction:column}.hero{padding:20px;min-height:0}.cards{grid-template-columns:1fr}.card{min-height:105px}.controls{width:100%}.backdrop img{object-position:center center}}
+@media (max-width:900px), (pointer:coarse) and (max-height:600px){.app{display:block}.app.menu-collapsed{display:block}.sidebar,.app.menu-collapsed .sidebar{display:block;position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(85vw,326px);padding:22px 16px;background:rgba(4,28,47,.97);border-right:1px solid rgba(105,216,240,.4);box-shadow:22px 0 55px rgba(0,8,18,.48);transform:translateX(-106%);transition:transform .25s ease}.app.menu-open .sidebar{transform:translateX(0)}.app.menu-open .scrim{display:block;position:fixed;z-index:25;inset:0;background:rgba(1,10,20,.62);backdrop-filter:blur(3px)}main{padding:12px 13px 30px}.top{height:46px;margin-bottom:13px}.layout{display:flex;flex-direction:column}.hero{padding:20px;min-height:0}.cards{grid-template-columns:1fr}.card{min-height:105px}.controls{width:100%}.backdrop img{object-position:center center}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -113,6 +113,10 @@ toggle.addEventListener('click',()=>setMenu(!app.classList.contains('menu-open')
 scrim.addEventListener('click',()=>setMenu(false));
 menu.querySelectorAll('.nav div').forEach(item=>item.addEventListener('click',()=>{menu.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));item.classList.add('active');setMenu(false);}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-window.addEventListener('resize',()=>{if(window.matchMedia('(max-width:760px)').matches&&!app.classList.contains('menu-open'))setMenu(false)});
+// Reavalia o modo do menu ao redimensionar ou girar o dispositivo.
+const menuModeQuery=window.matchMedia('(max-width:900px), (pointer:coarse) and (max-height:600px)');
+const closeMenuOnViewportChange=()=>setMenu(false);
+if(menuModeQuery.addEventListener){menuModeQuery.addEventListener('change',closeMenuOnViewportChange)}else{menuModeQuery.addListener(closeMenuOnViewportChange)}
+window.addEventListener('orientationchange',closeMenuOnViewportChange);
 </script>
 </body></html>
