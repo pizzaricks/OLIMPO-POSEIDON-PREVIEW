@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#031321">
+  <title>Poseidon — Teste de Fundo Responsivo</title>
+  <style>
+    :root { color-scheme: dark; background: #031321; }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; min-height: 100%;
+      margin: 0; overflow: hidden; background: #031321;
+    }
+    .stage {
+      position: fixed; inset: 0; width: 100%;
+      height: 100vh; height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #075078, #031321 72%);
+    }
+    .art {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block; object-fit: cover; object-position: center;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .art--mobile { display: none; }
+    @media (orientation: portrait) {
+      .art--desktop { display: none; }
+      .art--mobile { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Teste do fundo visual do módulo Poseidon">
+    <img
+      class="art art--desktop"
+      src="../assets/poseidon/background-desktop.webp.jpeg"
+      alt="Poseidon e o templo submerso — arte horizontal"
+      fetchpriority="high"
+    >
+    <img
+      class="art art--mobile"
+      src="../assets/poseidon/background-mobile.webp.jpeg"
+      alt="Poseidon e o templo submerso — arte vertical"
+      fetchpriority="high"
+    >
+  </main>
+</body>
+</html>
