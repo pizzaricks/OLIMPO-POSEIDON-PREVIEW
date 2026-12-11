@@ -205,14 +205,14 @@ body:before{opacity:var(--theme-bg-image)!important}
 body:after{background:linear-gradient(rgba(2,12,22,var(--theme-bg-overlay)),rgba(2,12,22,var(--theme-bg-overlay))),radial-gradient(ellipse at 50% 48%,rgba(0,174,220,var(--theme-ocean-overlay)),transparent 68%)!important}
 .theme-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background:rgba(2,12,22,var(--theme-bg-overlay))}
 body{color:var(--theme-text)}
-.metric,.shortcut,.module-tools-card{background:linear-gradient(145deg,color-mix(in srgb,var(--theme-card-color) calc(var(--theme-card-alpha)*100%),transparent),rgba(2,16,30,var(--theme-card-alpha)))!important;backdrop-filter:blur(var(--theme-blur))!important;border-color:color-mix(in srgb,var(--theme-highlight) calc(var(--theme-border-alpha)*100%),transparent)!important}
+.metric,.shortcut,.module-tools-card{filter:brightness(calc(.88 + var(--theme-effect-intensity)*.12));background:linear-gradient(145deg,color-mix(in srgb,var(--theme-card-color) calc(var(--theme-card-alpha)*100%),transparent),rgba(2,16,30,var(--theme-card-alpha)))!important;backdrop-filter:blur(var(--theme-blur))!important;border-color:color-mix(in srgb,var(--theme-highlight) calc(var(--theme-border-alpha)*100%),transparent)!important}
 .panel,.settings-group{background:linear-gradient(145deg,color-mix(in srgb,var(--theme-panel-color) calc(var(--theme-panel-alpha)*100%),transparent),rgba(2,15,28,var(--theme-panel-alpha)))!important;backdrop-filter:blur(var(--theme-blur))!important}
 .sidebar{background:color-mix(in srgb,var(--theme-menu-color) calc(var(--theme-menu-alpha)*100%),transparent)!important;backdrop-filter:blur(var(--theme-blur))!important;border-right:var(--theme-border-width) solid color-mix(in srgb,var(--theme-highlight) calc(var(--theme-border-alpha)*100%),transparent)!important}
 .panel,.metric,.shortcut,.module-tools-card,.settings-group{border-width:var(--theme-border-width)!important}
 .panel,.metric,.shortcut{box-shadow:0 0 0 1px color-mix(in srgb,var(--theme-highlight) calc(var(--theme-highlight-glow)*100%),transparent),0 16px 36px rgba(0,0,0,.28)!important}
 .module-heading h1,.hero h2,.panel h3,.metric strong,.shortcut strong{color:var(--theme-text)}
 .section-label,.panel .sub,.metric-head,.panel-body span{filter:contrast(calc(.7 + var(--theme-text-contrast)*.006))}
-.tools-eyebrow,.metric .symbol,.shortcut .ico,.trident{color:var(--theme-highlight)!important;text-shadow:0 0 16px color-mix(in srgb,var(--theme-highlight) calc(var(--theme-highlight-glow)*100%),transparent)}
+.tools-eyebrow,.metric .symbol,.shortcut .ico,.trident{color:var(--theme-highlight)!important;text-shadow:0 0 calc(4px + var(--theme-highlight-intensity)*22px) color-mix(in srgb,var(--theme-highlight) calc(var(--theme-highlight-glow)*100%),transparent)}
 .panel,.settings-group{background:linear-gradient(145deg,color-mix(in srgb,var(--theme-panel-color) calc(var(--theme-panel-alpha)*100%),transparent),rgba(2,15,28,var(--theme-panel-alpha)))!important}
 .panel-body{background:color-mix(in srgb,var(--theme-chart-color) calc(var(--theme-chart-alpha)*100%),transparent)!important}
 .metric,.shortcut,.module-tools-card{border-color:color-mix(in srgb,var(--theme-border-color) calc(var(--theme-border-alpha)*100%),transparent)!important}
