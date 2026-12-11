@@ -3,10 +3,71 @@
   "themeId": "poseidon-oceano",
   "visualOnly": true,
   "masterSpec": {
-    "format": "PNG",
+    "format": "SVG-vector-source; PNG-export",
     "dimensions": "2048x2048",
     "colorMode": "RGBA",
     "alpha": "true transparency"
   },
-  "icons": {}
+  "icons": {
+    "trident": {
+      "src": "icons/trident.svg",
+      "format": "svg",
+      "role": "trident"
+    },
+    "wave": {
+      "src": "icons/wave.svg",
+      "format": "svg",
+      "role": "wave"
+    },
+    "anchor": {
+      "src": "icons/anchor.svg",
+      "format": "svg",
+      "role": "anchor"
+    },
+    "compass": {
+      "src": "icons/compass.svg",
+      "format": "svg",
+      "role": "compass"
+    },
+    "temple": {
+      "src": "icons/temple.svg",
+      "format": "svg",
+      "role": "temple"
+    },
+    "shell": {
+      "src": "icons/shell.svg",
+      "format": "svg",
+      "role": "shell"
+    },
+    "dolphin": {
+      "src": "icons/dolphin.svg",
+      "format": "svg",
+      "role": "dolphin"
+    },
+    "turtle": {
+      "src": "icons/turtle.svg",
+      "format": "svg",
+      "role": "turtle"
+    },
+    "fish": {
+      "src": "icons/fish.svg",
+      "format": "svg",
+      "role": "fish"
+    },
+    "pearl": {
+      "src": "icons/pearl.svg",
+      "format": "svg",
+      "role": "pearl"
+    },
+    "current": {
+      "src": "icons/current.svg",
+      "format": "svg",
+      "role": "current"
+    },
+    "ship": {
+      "src": "icons/ship.svg",
+      "format": "svg",
+      "role": "ship"
+    }
+  }
 }
