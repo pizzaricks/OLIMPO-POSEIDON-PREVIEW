@@ -1,0 +1,16 @@
+/* Reusable decorative textures; backgrounds only, never content or UI. */
+.po-texture-water {
+  background-image: radial-gradient(ellipse at 18% 22%, rgba(32,221,242,.12), transparent 48%),
+    repeating-linear-gradient(168deg, rgba(160,247,255,.035) 0 1px, transparent 1px 13px);
+}
+.po-texture-abyss {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(8,116,155,.24), transparent 62%),
+    linear-gradient(180deg, rgba(6,27,48,.2), rgba(2,13,25,.5));
+}
+.po-texture-scale {
+  background-image: repeating-radial-gradient(ellipse at 50% 0%, rgba(32,221,242,.10) 0 2px, transparent 3px 13px);
+}
+.po-texture-caustics {
+  background-image: repeating-conic-gradient(from 12deg at 50% 50%, transparent 0 12deg, rgba(160,247,255,.055) 13deg 14deg, transparent 15deg 30deg);
+}
+/* All textures are opt-in via class; no global body/background selectors. */
