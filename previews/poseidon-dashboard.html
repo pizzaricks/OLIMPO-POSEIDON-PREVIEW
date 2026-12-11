@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;color:var(--text);background:
 /* Atmosfera oceânica global: a arte de Poseidon também ambienta toda a página. */
 body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
  background-image:linear-gradient(90deg,rgba(2,10,18,.72),rgba(3,20,34,.56) 48%,rgba(2,13,23,.68)),
- radial-gradient(ellipse at 50% 45%,rgba(0,145,205,.16),transparent 68%),url("../assets/poseidon/poseidon-templo-submerso-q70.webp");
+ radial-gradient(ellipse at 50% 45%,rgba(0,145,205,.16),transparent 68%),url("../assets/poseidon/background-desktop.webp.jpeg");
  background-size:cover;background-position:center 36%;opacity:.62;filter:saturate(1.08) contrast(1.04)}
 body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
  background:radial-gradient(ellipse at 15% 15%,rgba(10,142,194,.16),transparent 38%),
@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:340px;border-radius:19px;
  border:1px solid #2b9bc7;box-shadow:var(--shadow),0 0 28px #078acb22;
  background-image:linear-gradient(90deg,rgba(2,12,22,.94) 0%,rgba(3,20,34,.77) 34%,rgba(2,16,28,.08) 76%),
- linear-gradient(0deg,rgba(2,10,18,.72),transparent 55%),url("../assets/poseidon/poseidon-templo-submerso-q70.webp");
+ linear-gradient(0deg,rgba(2,10,18,.72),transparent 55%),url("../assets/poseidon/background-desktop.webp.jpeg");
  background-size:cover;background-position:center 42%;display:flex;align-items:center;padding:clamp(22px,4vw,48px)}
 .hero:after{content:"♆";position:absolute;z-index:-1;right:3%;bottom:-80px;font:260px Georgia,serif;color:#3ed4ff1a}
 .hero-copy{max-width:430px}
@@ -200,7 +200,7 @@ body.menu-open .sidebar{transform:translate3d(0,0,0);visibility:visible}.menu-sc
 .settings-group{padding:15px;border:1px solid rgba(69,172,207,.34);border-radius:13px;background:linear-gradient(145deg,rgba(5,39,60,.78),rgba(3,18,32,.88))}.settings-group h4{margin:0 0 5px;color:#bff4ff;font:17px Georgia,serif}.settings-group>p{margin:0 0 12px;color:#9dbdcd;font-size:10px;line-height:1.5}
 .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.setting-control{display:grid;gap:6px;min-width:0;padding:9px;border-radius:9px;background:rgba(2,15,27,.48)}.setting-control label{display:flex;justify-content:space-between;gap:8px;color:#e1f4fa;font-size:11px}.setting-control output{color:#69e1f5}.setting-control input[type=range]{width:100%;accent-color:#20c8f4}.setting-control input[type=color]{width:100%;height:34px}
 .settings-actions{display:flex;flex-wrap:wrap;gap:9px}.settings-actions button{cursor:pointer}.settings-note{color:#8fb2c3;font-size:10px;line-height:1.5}
-@media(max-width:760px){.main{padding:0 13px 26px}.topbar{height:58px}.topbar .date{display:none}.settings-grid{grid-template-columns:1fr}}@media(orientation:landscape) and (max-height:600px){.sidebar{width:min(68vw,280px)}.topbar{height:54px}.module-heading{margin-top:13px}}</style>
+@media(max-width:760px){.main{padding:0 13px 26px}.topbar{height:58px}.topbar .date{display:none}.settings-grid{grid-template-columns:1fr}}@media(orientation:landscape) and (max-height:600px){.sidebar{width:min(68vw,280px)}.topbar{height:54px}.module-heading{margin-top:13px}}@media(orientation:portrait){body:before{background-image:linear-gradient(90deg,rgba(2,10,18,.72),rgba(3,20,34,.56) 48%,rgba(2,13,23,.68)),radial-gradient(ellipse at 50% 45%,rgba(0,145,205,.16),transparent 68%),url("../assets/poseidon/background-mobile.webp.jpeg")}.hero{background-image:linear-gradient(90deg,rgba(2,12,22,.94) 0%,rgba(3,20,34,.77) 34%,rgba(2,16,28,.08) 76%),linear-gradient(0deg,rgba(2,10,18,.72),transparent 55%),url("../assets/poseidon/background-mobile.webp.jpeg")}}</style>
 </head>
 <body>
 <div class="app"><div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
