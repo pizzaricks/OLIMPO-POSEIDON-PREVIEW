@@ -1,0 +1,51 @@
+name: Deploy isolated Poseidon visual lab
+
+on:
+  push:
+    branches:
+      - poseidon-lab-preview
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: poseidon-lab-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated preview branch
+        uses: actions/checkout@v4
+
+      - name: Assemble isolated site
+        run: |
+          mkdir -p _site/previews/theme-lab
+          mkdir -p _site/assets/olimpo/themes/poseidon-oceano/cards
+          mkdir -p _site/assets/olimpo/themes/poseidon-oceano/textures
+          mkdir -p _site/assets/olimpo/themes/poseidon-oceano/icons
+          mkdir -p _site/assets/olimpo/themes/poseidon-oceano/ornaments
+          cp previews/theme-lab/poseidon-oceano.html _site/previews/theme-lab/
+          cp assets/olimpo/themes/poseidon-oceano/cards/poseidon-cards.css _site/assets/olimpo/themes/poseidon-oceano/cards/
+          cp assets/olimpo/themes/poseidon-oceano/textures/ocean-textures.css _site/assets/olimpo/themes/poseidon-oceano/textures/
+          cp assets/olimpo/themes/poseidon-oceano/icons/*.svg _site/assets/olimpo/themes/poseidon-oceano/icons/
+          cp assets/olimpo/themes/poseidon-oceano/ornaments/divider-trident.svg _site/assets/olimpo/themes/poseidon-oceano/ornaments/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload only the isolated lab and its declared visual assets
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy isolated lab
+        id: deployment
+        uses: actions/deploy-pages@v4
